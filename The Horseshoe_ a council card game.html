@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Horseshoe: a council card game</title>
+<meta name="claude:search" content="A card game where you play a councillor in a fictional Ontario city. Move motions, lobby colleagues, set the tax levy, survive elections and try to become mayor. A minimalist blue political strategy sim.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f8;--card:#fff;--ink:#0f2a3a;--mut:#546d7a;--line:#cfdde2;--blue:#12647a;--on:#fff;--yes:#1d7a55;--no:#b3403a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1b26;--card:#132836;--ink:#e6f1f4;--mut:#93adb9;--line:#274555;--blue:#4db3c8;--on:#06222c;--yes:#5cc99a;--no:#f08a83}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1b26;--card:#132836;--ink:#e6f1f4;--mut:#93adb9;--line:#274555;--blue:#4db3c8;--on:#06222c;--yes:#5cc99a;--no:#f08a83}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Public Sans',sans-serif}
+main{max-width:860px;margin:auto;padding:16px}h1,h2,h3{font-family:Sora,sans-serif;margin:.4em 0}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.sel{border:2px solid var(--blue)}small{color:var(--mut)}b.y{color:var(--yes)}b.n{color:var(--no)}
+button{font:600 14px 'Public Sans',sans-serif;background:var(--blue);color:var(--on);border:0;border-radius:6px;padding:8px 12px;margin:3px 3px 0 0;cursor:pointer}
+button.q{background:none;color:var(--blue);border:1px solid var(--line)}button:disabled{opacity:.35;cursor:default}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+meter{width:100%;height:8px}
+</style></head><body><main id="app"></main>
+<script>
+const G=['Homeowners','Renters','Business','Seniors','Environment'];
+// name, yearly cost $M, one-time $M, road/pipe change, effects by group
+const P=[
+['Road resurfacing blitz',0,8,14,[6,1,4,3,-2]],['Watermain replacement',0,10,18,[3,2,1,3,2]],
+['Free transit for seniors',2,0,0,[-1,3,1,8,3]],['Bus every 10 minutes',5,3,0,[-2,8,3,3,7]],
+['Affordable housing fund',4,4,0,[-4,9,-1,2,0]],['Allow fourplexes everywhere',0,0,0,[-7,7,3,-3,3]],
+['Fast-track subdivision',-3,0,-4,[2,3,7,-1,-8]],['New arena',3,14,0,[5,2,4,-2,-4]],
+['Protected bike lanes',1,3,0,[-4,4,-2,-3,8]],['Downtown patio and event grants',1,0,0,[0,2,7,1,-1]],
+['Raise development charges',-3,0,0,[4,-4,-8,2,2]],['Paid downtown parking',-2,0,0,[1,-2,-6,-4,4]],
+['Rental inspection bylaw',1,0,0,[2,6,-5,1,0]],['Seniors’ centre expansion',2,5,0,[1,0,0,9,0]],
+['Protect the wetland',1,4,0,[2,0,-6,1,9]],['Hire 20 more firefighters',4,0,0,[6,1,2,7,0]],
+['Close a library branch',-3,0,0,[-3,-5,-1,-6,-1]],['Cut grass and snow service',-4,0,-3,[-7,-1,-4,-7,3]],
+['Business tax holiday',3,0,0,[-3,-2,9,-2,-2]],['Tree canopy program',1,1,0,[3,2,-1,2,7]]];
+const NAMES=[['Mayor Bev Thornton','Loves a ribbon cutting'],['Gord Pickett','Has read every invoice'],['Priya Nair','Takes the bus, mentions it'],['Marco Bellini','BIA’s best friend'],['Joan Whitaker','Knows everyone’s grandkids'],['Theo Okafor','Would marry the wetland']];
+const BASE=[[.3,.15,.25,.2,.1],[.55,0,.2,.25,0],[.05,.6,.05,.1,.2],[.2,.05,.65,.05,.05],[.25,.05,.05,.6,.05],[.1,.2,0,.05,.65],[.5,.1,.1,.25,.05]];
+const HAWK=[.5,1.3,.2,.6,.6,.3,1];
+const WARDS={'Old Downtown':[.15,.3,.35,.1,.1],'Maple Heights':[.5,.05,.1,.3,.05],'Creekside':[.2,.25,.1,.1,.35]};
+const EV=[['A watermain bursts on King Street.',-6,0,-6,-2],['The province hands the city a new responsibility.',0,4,0,0],['Spring flood damages culverts.',-7,0,-10,-3],['A federal infrastructure grant lands.',8,0,6,4],['A councillor expenses a “research” cruise. Everyone is tarred.',0,0,0,-12],['The auto parts plant cuts a shift.',0,3,0,-4],['Arbitration award raises wages.',0,5,0,0]];
+let S;const $=document.getElementById('app'),R=n=>Math.random()*2*n-n,cl=v=>Math.max(0,Math.min(100,v)),dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0),pick=a=>a[Math.random()*a.length|0];
+function start(){$.innerHTML=`<h1>The Horseshoe</h1><p>You’re a new councillor in Port Alder, Ontario. Seven votes, four to win. Keep your seat each election, and from your second term you can run for mayor. You have four terms.</p><h3>Choose your ward and difficulty</h3><div class="g">${Object.keys(WARDS).map(w=>`<div class="c"><h3>${w}</h3><small>${G.map((g,i)=>g+' '+Math.round(WARDS[w][i]*100)+'%').join(', ')}</small><br><button onclick="init('${w}',0)">Standard</button><button class="q" onclick="init('${w}',1)">Cutthroat</button></div>`).join('')}</div>`}
+function init(w,h){S={w,h,term:1,year:1,m:0,spend:200,rev:200,res:25,road:65,trust:55,prof:25,pc:6,a:[47,47,47,47,47],debt:null,log:'Your first budget is on the table.',C:NAMES.map((n,i)=>({n:n[0],t:n[1],w:BASE[i],hawk:HAWK[i],rel:i?50:42,ap:53}))};next()}
+function next(){S.lob={};S.phase=0;S.gal=0;S.sel=null;S.res_=null;
+ if(S.m>3){S.m=0;S.year++;if(S.year>4)return election()}
+ if(S.m==0){S.spend+=7+(Math.random()*4|0)+(S.h?2:0);return budget()}
+ const deck=[...P.keys()].sort(()=>R(1));S.mine=S.m!=2;
+ if(S.mine)S.hand=deck.slice(0,4);else{S.mover=1+(Math.random()*5|0);S.sel=deck.slice(0,5).sort((a,b)=>dot(S.C[S.mover].w,P[b][4])-dot(S.C[S.mover].w,P[a][4]))[0]}
+ draw()}
+function head(){const gap=S.spend-S.rev;return `<h2>Term ${S.term}, year ${S.year}</h2><div class="g">${[['Operating gap',(gap>0?'$'+gap.toFixed(0)+'M short':'Balanced')],['Reserves','$'+S.res.toFixed(0)+'M'],['Roads and pipes',Math.round(S.road)+'/100'],['Council trust',Math.round(S.trust)+'/100'],['Your profile',Math.round(S.prof)+'/100'],['Political capital',S.pc+'/10']].map(x=>`<div class="c"><small>${x[0]}</small><h3>${x[1]}</h3></div>`).join('')}</div><h3>Your support (ward score ${Math.round(score(WARDS[S.w]))}, need ${S.h?54:50})</h3><div class="g">${G.map((g,i)=>`<div><small>${g} ${Math.round(S.a[i])}</small><meter min="0" max="100" low="45" high="55" optimum="90" value="${S.a[i]}"></meter></div>`).join('')}</div><p class="c">${S.log}</p>`}
+function score(w){return dot(w,S.a)+(S.trust-50)*.15+S.prof*.04}
+function lean(i){const c=S.C[i],p=P[S.sel],k=S.phase?.5:1;return dot(c.w,p[4])*k-c.hawk*(p[1]*.45+p[2]*.12)*k+(c.rel-50)/12+(S.lob[i]||0)+S.gal-(S.h?1.6:.8)}
+function seats(){return `<div class="seats">${S.C.map((c,i)=>{const s=S.sel==null?null:lean(i),mv=!S.mine&&i==S.mover;const top=c.w.indexOf(Math.max(...c.w));return `<div class="c"><b>${c.n}</b><br><small>${c.t}. Serves ${G[top].toLowerCase()}. Trust in you ${Math.round(c.rel)}, their support ${Math.round(c.ap)}.</small><br>${s==null?'':mv?'<b class="y">Mover</b>':`<b class="${s>1.5?'y':s<-1.5?'n':''}">${s>1.5?'Likely yes':s<-1.5?'Likely no':'On the fence'}</b><br><button class="q" ${S.pc<2||S.lob[i]?'disabled':''} onclick="lobby(${i},0)">Lobby (2)</button><button class="q" ${S.debt!=null||S.lob[i]?'disabled':''} onclick="lobby(${i},1)">Owe a favour</button>`}</div>`}).join('')}</div>`}
+function card(k,f){const p=P[k],q=S.sel===k;return `<div class="c ${q?'sel':''}"><b>${p[0]}</b><br><small>${p[1]<0?'Saves or earns $'+-p[1]:'Costs $'+p[1]}M a year, $${p[2]}M from reserves${p[3]?', roads and pipes '+(p[3]>0?'+':'')+p[3]:''}</small><br>${G.map((g,i)=>p[4][i]?`<small>${g} <b class="${p[4][i]>0?'y':'n'}">${p[4][i]>0?'+':''}${p[4][i]}</b></small>`:'').join('<br>')}${f?`<br><button ${p[2]>S.res||Object.keys(S.lob).length?'disabled':''} onclick="S.sel=${k};draw()">Draft this</button>`:''}</div>`}
+function draw(){let h=head();
+ if(S.mine)h+=`<h3>Your motion</h3><div class="g">${S.hand.map(k=>card(k,1)).join('')}</div>`;
+ else h+=`<h3>${S.C[S.mover].n} moves</h3>${card(S.sel)}${S.debt===S.mover?'<p><b class="n">You owe this councillor a yes.</b></p>':''}`;
+ if(S.sel!=null)h+=`<p><button class="q" ${S.pc<2||S.phase?'disabled':''} onclick="S.pc-=2;S.phase=1;draw()">Amend to phase in: half cost, half effect (2)</button><button class="q" ${S.pc<3||S.gal?'disabled':''} onclick="S.pc-=3;S.gal=1.5;draw()">Pack the public gallery (3)</button></p><p>${S.mine?'<button onclick="vote(1)">Call the vote</button>':'<button onclick="vote(1)">Vote yes</button><button onclick="vote(0)">Vote no</button>'}</p>`;
+ if(S.mine)h+=`<button class="q" onclick="S.pc=Math.min(10,S.pc+3);S.log='You skip your motion and work the phones.';end()">Skip and bank 3 capital</button>`;
+ $.innerHTML=h+'<h3>Around the horseshoe</h3>'+seats()}
+function lobby(i,f){if(f){S.debt=i;S.lob[i]=5}else{S.pc-=2;S.lob[i]=3}draw()}
+function vote(me){const p=P[S.sel],k=S.phase?.5:1;let yes=me,v=S.C.map((c,i)=>{const y=(!S.mine&&i==S.mover)||lean(i)+R(2)>0;yes+=y;return y}),win=yes>=4;
+ v.forEach((y,i)=>{const c=S.C[i];c.rel=cl(c.rel+(y==!!me?3:-4));if(win)c.ap=cl(c.ap+dot(c.w,p[4])*k*.7)});
+ S.a=S.a.map((a,i)=>cl(a+p[4][i]*k*(me?(win?.9:.25):-.4)));
+ if(!S.mine){const c=S.C[S.mover];c.rel=cl(c.rel+(me?6:-6));if(S.debt===S.mover){if(!me){c.rel=cl(c.rel-25);S.trust-=4;S.prof-=4}S.debt=null}}
+ else S.prof=cl(S.prof+(win?5:-4));
+ if(win){S.spend+=p[1]*k;S.res-=p[2]*k;S.road=cl(S.road+p[3]*k)}
+ S.log=`<b class="${win?'y':'n'}">${p[0]} ${win?'carries':'is lost'}, ${yes} to ${7-yes}.</b>`;end()}
+function end(){S.pc=Math.min(10,S.pc+1);S.road=cl(S.road-3);
+ S.a=S.a.map(a=>a+(44-a)*(S.h?.08:.05)-(S.road<45?2:0));S.C.forEach(c=>c.ap+=(49-c.ap)*.05);
+ if(Math.random()<(S.road<45?.65:.35)){const e=pick(EV);S.res+=e[1];S.spend+=e[2];S.road=cl(S.road+e[3]);S.trust=cl(S.trust+e[4]);S.log+=' News: '+e[0]}
+ if(S.res<0){S.spend-=S.res;S.res=0;S.log+=' Reserves ran dry, so the bill lands on next year’s budget.'}
+ S.m++;$.innerHTML=head()+'<button onclick="next()">Next meeting</button>'}
+function budget(){const gap=S.spend-S.rev;$.innerHTML=head()+`<h3>Budget meeting</h3><p>Ontario cities can’t run an operating deficit. The gap is $${gap.toFixed(0)}M, and each 1% on the levy raises about $2M. Cover what’s left from reserves or with cuts.</p><div class="g">${[0,2,4,6,8].map(t=>`<div class="c"><h3>${t}% increase</h3><small>${Math.max(0,gap-2*t).toFixed(0)}M still to cover</small><br><button ${Math.max(0,gap-2*t)>S.res?'disabled':''} onclick="levy(${t},0)">Use reserves</button><button class="q" onclick="levy(${t},1)">Cut services</button></div>`).join('')}</div>`}
+function levy(t,cut){S.rev+=2*t;const left=S.spend-S.rev,d=t-3;S.a=S.a.map((a,i)=>cl(a-d*[1.6,.6,1.2,1.7,0][i]));
+ if(left<=0)S.res-=left;else if(cut){S.spend=S.rev;S.road=cl(S.road-left*.8);S.a=S.a.map(a=>cl(a-left*.6));S.trust=cl(S.trust-left*.5)}else{S.res-=left;S.trust=cl(S.trust-left*.4)}
+ S.C.forEach(c=>c.ap=cl(c.ap-d*c.hawk));S.log=`Budget passed with a ${t}% levy increase.`;S.m=1;next()}
+function election(){const s=score(WARDS[S.w])+R(3),bar=S.h?54:50;
+ $.innerHTML=head()+`<h2>Election night</h2><p>Nominations allow one office, so choose carefully.</p><button onclick="result(0,${s},${bar})">Run for your ward again</button>${S.term>1?`<button onclick="result(1,0,0)">Run for mayor</button><p><small>Your city-wide score ${Math.round(mayor())} against the mayor’s ${Math.round(S.C[0].ap+(S.h?5:2))}</small></p>`:''}`}
+function mayor(){return dot([.3,.2,.15,.2,.15],S.a)+(S.prof-40)*.2+(S.trust-50)*.15}
+function result(m,s,bar){const again='<p><button onclick="start()">Play again</button></p>';
+ if(m){const win=mayor()+R(3)>S.C[0].ap+(S.h?5:2);return $.innerHTML=`<h1>${win?'You’re the mayor':'You lost the mayoral race'}</h1><p>${win?'The chain of office is heavier than it looks.':'And you gave up your ward seat to run.'}</p>`+again}
+ if(s<bar)return $.innerHTML=`<h1>Defeated</h1><p>You scored ${s.toFixed(0)} and needed ${bar}.</p>`+again;
+ if(S.term==4)return $.innerHTML='<h1>A long career</h1><p>Four terms and a plaque, but never mayor.</p>'+again;
+ const out=[];S.C.forEach((c,i)=>{if(c.ap+R(5)<47){out.push(c.n);c.n=(i?'':'Mayor ')+pick(['Sam Dhillon','Lise Gagnon','Ray Cho','Nadia Hassan','Kurt Weber','Amy Sinclair']);c.t='Newly elected';c.w=pick(BASE);c.rel=50;c.ap=53}else c.ap=53});
+ S.term++;S.year=1;S.m=0;S.debt=null;S.log='You held your seat. '+(out.length?'Defeated: '+out.join(', ')+'.':'Every colleague returned.');next()}
+start();
+</script></body></html>
