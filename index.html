@@ -2,30 +2,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Horseshoe: a council card game</title>
 <meta name="claude:search" content="A one-screen card game where you play a councillor in a fictional Ontario city. Draft motions, read the room, cut deals, face a strong mayor, survive elections and run for the top job. A blue political strategy sim.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e8f0f3;--card:#fff;--ink:#0f2a3a;--mut:#526b78;--blue:#11617a;--on:#fff;--yes:#197350;--no:#b0393a;--may:#8a6200}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1822;--card:#14303f;--ink:#e7f2f5;--mut:#98b2be;--blue:#52bdd2;--on:#04202a;--yes:#62d0a0;--no:#ff928a;--may:#efc35a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0a1822;--card:#14303f;--ink:#e7f2f5;--mut:#98b2be;--blue:#52bdd2;--on:#04202a;--yes:#62d0a0;--no:#ff928a;--may:#efc35a}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
-html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:13px/1.3 Sora,sans-serif;overflow:hidden}
-#app{height:100%;max-width:1000px;margin:auto;padding:6px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px}
-.row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stats{grid-template-columns:repeat(6,1fr)}
-.row>div{background:var(--card);border-radius:8px;padding:4px 6px;min-width:0}small{color:var(--mut);font-size:11px}meter{width:100%;height:7px;display:block}
+:root{color-scheme:light;--bg:#e9edf0;--card:#fff;--ink:#1c2b3a;--mut:#556574;--blue:#15486b;--on:#fff;--yes:#22683f;--no:#a3302c;--may:#7d5a00;--oak:#a9784a;--gold:#b59440;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.3 'Source Sans 3',sans-serif;overflow:hidden}
+#app{height:100%;max-width:1000px;margin:auto;padding:6px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:6px}
+h1,h2,.serif,.seat b,.card b{font-family:'Libre Caslon Text',Georgia,serif}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold);padding:6px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.row{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid #c9d2d9}.stats{grid-template-columns:repeat(6,1fr)}
+.row>div{padding:3px 6px;min-width:0;border-left:1px solid #dde3e8}small{color:var(--mut);font-size:12px}meter{width:100%;height:8px;display:block}
 .room{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-height:0}
-.seat{background:var(--card);border:2px solid transparent;border-radius:14px;padding:6px;text-align:center;overflow:auto;color:inherit;font:inherit;transition:.3s}
-.seat.y{border-color:var(--yes);box-shadow:0 0 14px var(--yes)}.seat.n{border-color:var(--no)}
+.seat{background:var(--card);border:1px solid #c9d2d9;border-top:6px solid var(--oak);border-radius:3px;padding:4px;text-align:center;overflow:auto;color:inherit;font:inherit}
+.seat.y{background:#dcefe2;border-color:var(--yes)}.seat.n{background:#f6dfdd;border-color:var(--no)}
 .mid{grid-area:2/2;text-align:center;overflow:auto;align-self:center;max-height:100%}
-.hand{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:6px;overflow-x:auto;padding-top:4px}
-.card{background:var(--card);border:0;border-top:5px solid var(--blue);border-radius:10px;padding:6px;text-align:left;color:inherit;font:inherit;cursor:pointer;height:112px;overflow:auto}
-.card:hover,.card:focus-visible{transform:translateY(-4px)}
+.hand{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;padding:4px 0}
+.card{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid #bcc7d0;border-radius:4px;padding:0 8px 6px;text-align:left;color:inherit;font:inherit;cursor:pointer;height:184px;overflow:auto;box-shadow:0 2px 4px #1c2b3a22}
+.card:hover,.card:focus-visible{border-color:var(--blue);box-shadow:0 4px 10px #1c2b3a44}
+.dept{margin:0 -8px;padding:3px 8px;color:#fff;font-weight:600;font-size:12px;background:var(--c,#15486b)}
+.card b{font-size:13.5px;line-height:1.25}.fx{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:auto;border-top:1px solid #dde3e8;padding-top:4px;font-size:12px}.fx b{font:700 12px 'Source Sans 3',sans-serif}.fx span{display:flex;justify-content:space-between}
+.act{justify-content:center;align-items:center;text-align:center;border-style:dashed}
 b.y{color:var(--yes)}b.n{color:var(--no)}b.m{color:var(--may)}
-button.b{font:700 13px Sora,sans-serif;background:var(--blue);color:var(--on);border:0;border-radius:8px;padding:8px 11px;margin:3px;cursor:pointer}
-button.q{background:none;color:var(--blue);border:1px solid var(--blue)}button:disabled{opacity:.35}
-#pop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:8px}
-#box{background:var(--card);border-radius:16px;padding:14px;width:min(520px,100%);max-height:92%;overflow:auto}h2{margin:0 0 6px;font-size:18px}
-.v{display:grid;grid-template-columns:1fr 54px auto;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--bg)}
+button.b{font:700 14px 'Source Sans 3',sans-serif;background:var(--blue);color:var(--on);border:1px solid var(--blue);border-radius:3px;padding:7px 12px;margin:3px;cursor:pointer}
+button.q{background:#fff;color:var(--blue)}button:disabled{opacity:.4}
+#pop{position:fixed;inset:0;background:#1c2b3a88;display:none;align-items:center;justify-content:center;padding:8px}
+#box{background:var(--card);border-top:6px solid var(--gold);border-radius:4px;padding:14px;width:min(520px,100%);max-height:92%;overflow:auto}h2{margin:0 0 6px;font-size:19px}
+.v{display:grid;grid-template-columns:1fr 54px auto;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid #dde3e8}
+table{width:100%;border-collapse:collapse;margin:8px 0}td{border-bottom:1px solid #dde3e8;padding:3px 0}td+td{text-align:right}
+@media(max-height:720px){.card{height:150px}body{font-size:13px}}
+#tip{position:fixed;z-index:9;display:none;width:250px;background:#fff;border:1px solid var(--blue);border-top:4px solid var(--gold);border-radius:4px;padding:8px;box-shadow:0 6px 18px #1c2b3a44;pointer-events:none;font-size:13px}.why{background:#f2f5f7;padding:6px 8px;margin:8px 0}
+canvas.doc{width:100%;height:auto;border:1px solid #c9d2d9;display:block;margin-bottom:6px}
+.bt td{font-size:13px}#box,#tip,input{color:var(--ink);background-color:#fff}.pickb small{color:var(--mut)}.pickb{color:var(--ink);-webkit-text-fill-color:currentColor;display:block;width:100%;text-align:left;background:#fff;border:1px solid #bcc7d0;border-radius:3px;padding:5px 8px;margin:3px 0;font:inherit;cursor:pointer}.pickb.on{background:#f6dfdd;border-color:var(--no)}
 </style></head><body><main id="app"></main><div id="pop"><div id="box" role="dialog" aria-modal="true"></div></div>
+<div id="tip" role="tooltip"></div>
 <script>
 const G=['Homes','Renters','Business','Seniors','Green'];
 const P=`Road resurfacing blitz|0|8|14|6 1 4 3 -2|1
@@ -73,69 +81,140 @@ Freeze hiring at city hall|-3|0|-5|4 -2 3 -1 0|0`.split('\n').map(l=>{const a=l.
 // name, quirk, group weights, thrift, bloc
 const PPL=[['Mayor Thornton','Loves a ribbon',[.3,.15,.25,.2,.1],.5,''],['Gord Pickett','Reads every invoice',[.55,0,.2,.25,0],1.3,'Ratepayers'],['Priya Nair','Takes the bus, says so',[.05,.6,.05,.1,.2],.2,'Progress'],['Marco Bellini','BIA’s best friend',[.2,.05,.65,.05,.05],.6,'Ratepayers'],['Joan Whitaker','Knows your grandkids',[.25,.05,.05,.6,.05],.6,''],['Theo Okafor','Would marry a wetland',[.1,.2,0,.05,.65],.3,'Progress']];
 const WARDS={'Old Downtown':[.15,.3,.35,.1,.1],'Maple Heights':[.5,.05,.1,.3,.05],'Creekside':[.2,.25,.1,.1,.35]};
-const EV=[['A watermain bursts.',-6,0,-6,-2],['The province downloads a new duty.',0,4,0,0],['Spring flood hits culverts.',-7,0,-10,-3],['A federal grant lands!',8,0,6,4],['Expense scandal: all of council is tarred.',0,0,0,-12],['The parts plant cuts a shift.',0,3,0,-4],['Arbitration raises wages.',0,5,0,0],['Developers pay a windfall.',7,0,0,0]];
+const EV=[['A watermain bursts.',-6,0,-6,-2],['Spring flood hits culverts.',-7,0,-10,-3],['A federal grant lands!',8,0,6,4],['Expense scandal: all of council is tarred.',0,0,0,-12],['The parts plant cuts a shift.',0,0,0,-4],['Developers pay a windfall.',7,0,0,0]];
 let S;const $=i=>document.getElementById(i),R=n=>Math.random()*2*n-n,cl=v=>Math.max(0,Math.min(100,v)),dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0),rnd=n=>Math.random()*n|0,sg=v=>v>0?'+'+v:v;
-const btn=(t,f,q,off)=>`<button class="b ${q?'q':''}" ${off?'disabled':''} onclick="${f}">${t}</button>`;
+const T=[],tip=h=>`data-tip="${T.push(h)-1}"`;
+const num=v=>`<b class="${v>.05?'y':v<-.05?'n':''}">${v>0?'+':''}${v.toFixed(1)}</b>`;
+function hover(e){const el=e.target.closest&&e.target.closest('[data-tip]'),t=$('tip');if(!el)return t.style.display='none';t.innerHTML=T[el.dataset.tip];t.style.display='block';const r=el.getBoundingClientRect();t.style.left=Math.max(4,Math.min(r.left,innerWidth-t.offsetWidth-4))+'px';t.style.top=Math.max(4,r.top-t.offsetHeight-6>4?r.top-t.offsetHeight-6:Math.min(r.bottom+6,innerHeight-t.offsetHeight-4))+'px'}
+document.addEventListener('mouseover',hover);document.addEventListener('focusin',hover);document.addEventListener('click',()=>$('tip').style.display='none');
+const back=(v,win,moved)=>v*(win?.9:v>0?(moved?.4:.25):(moved?.3:.2));
+const amend=d=>(d<0?[1.6,.6,1.2,1.7,0]:[-.5,1,-.3,.4,1]).map(v=>v*Math.abs(d));
+const groups=ch=>G.map((g,i)=>[g,WARDS[S.w][i]*(cl(S.a[i]+ch[i])-S.a[i])]);
+const reasons=list=>list.filter(x=>Math.abs(x[1])>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(x=>`${x[0]} ${num(x[1])}`).join('<br>')||'No real change';
+const total=l=>l.reduce((t,x)=>t+x[1],0);
+function est(p,me,win){const h=S.half?.5:1,l=groups(p.e.map(v=>h*(me?back(v,win,S.mover==null):-.4*v)));if(S.mover==null)l.push(['Profile as mover',win?.2:-.16]);if(S.debt!=null&&S.debt===S.mover&&!me)l.push(['Broken promise',-.6]);return l}
+const line=(t,l)=>`<p style="margin:4px 0"><b>${t}: ${num(total(l))}</b><br><small>${reasons(l)}</small></p>`;
+const forecast=(p,me)=>line((me?'Vote yes':'Vote no')+(me?', it carries':''),est(p,me,true))+(me?line('Vote yes, it fails',est(p,me,false)):'');
+const forecastMine=p=>line('If it carries',est(p,1,true))+line('If it fails',est(p,1,false));
+function budgetTip(d){const calc=t=>{const l=groups([1.6,.6,1.2,1.7,0].map(v=>-(t-3)*v)).map(x=>[x[0]+' (levy)',x[1]]);const left=S.spend-S.rev-2*t;if(left>S.res){const x=left-S.res;l.push(['Service cuts',-.7*x*WARDS[S.w].reduce((a,b)=>a+b,0)])}else if(left>0)l.push(['Using reserves (trust)',-left*.3*.15]);return l};
+if(!d)return line(S.prop+'% levy',calc(S.prop));return line('Amendment carries',[...calc(S.prop+d),...groups(amend(d)).map(x=>[x[0]+' (you moved it)',x[1]]),['Profile',.24]])+line('Amendment fails',[...calc(S.prop),...groups(amend(d).map(v=>v/2)).map(x=>[x[0]+' (you tried)',x[1]]),['Profile',-.12]])}
+const btn=(t,f,q,off,tp)=>`<button ${tp?tip(tp):''} class="b ${q?'q':''}" ${off?'disabled':''} onclick="${f}">${t}</button>`;
 function pop(h){$('box').innerHTML=h;$('pop').style.display='flex'}function shut(){$('pop').style.display='none'}
-function start(){S=null;$('app').innerHTML='';pop(`<h2>The Horseshoe</h2><p>Seven seats, a strong mayor and four terms to take the chain of office. Pick a ward.</p>${Object.keys(WARDS).map(w=>`<p><b>${w}</b><br><small>${G.map((g,i)=>g+' '+Math.round(WARDS[w][i]*100)+'%').join(', ')}</small><br>${btn('Standard',`init('${w}',0)`)}${btn('Cutthroat',`init('${w}',1)`,1)}</p>`).join('')}`)}
-function mk(p){return{n:p[0],t:p[1],w:p[2],hawk:p[3],bloc:p[4],rel:50,ap:53,gr:0}}
-function init(w,h){S={w,h,term:1,year:1,m:0,spend:200,rev:200,res:25,road:65,trust:55,prof:25,pc:6,a:[47,47,47,47,47],debt:null,hand:[],C:PPL.map(mk),msg:'Welcome to council.',votes:{}};S.C[0].rel=42;platform()}
+function start(){S=null;$('app').innerHTML='';pop(`<h2>The Horseshoe</h2><p>Seven seats, a strong mayor and four terms to take the chain of office. Name your town, then pick a ward.</p><p><label for="last">Your last name</label><br><input id="last" maxlength="25" value="${esc(SUR)}" style="font:inherit;padding:6px;width:100%"></p><p><label for="town">Town name</label><br><input id="town" maxlength="30" value="${esc(TOWN)}" style="font:inherit;padding:6px;width:100%"></p>${Object.keys(WARDS).map(w=>`<p><b>${w}</b><br><small>${G.map((g,i)=>g+' '+Math.round(WARDS[w][i]*100)+'%').join(', ')}</small><br>${btn('Standard',`init('${w}',0)`)}${btn('Cutthroat',`init('${w}',1)`,1)}</p>`).join('')}`)}
+const LAST='Anand Bouchard Chen Dhillon Evans Ferreira Gagnon Haddad Ivanov Jensen Kowalski Lam MacDonald Nguyen Okonkwo Patel Quinn Rossi Singh Tremblay Usman Vandermeer Walsh Yamamoto Zhang Campbell Reyes Osei Novak Fraser'.split(' ');
+let TOWN='Port Alder',SUR='';const me_=()=>'Councillor '+(SUR||S.sur);const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function newName(mayor){const used=[SUR,S.sur,...S.C.flatMap(c=>c.n.split(' '))];const free=a=>{const l=a.filter(x=>!used.includes(x));return l[rnd(l.length)]};return(mayor?'Mayor ':'Councillor ')+free(LAST)}
+function mk(p,i,n){return{n,hist:[],t:p[1],w:p[2],hawk:p[3],bloc:p[4],rel:50,ap:53,gr:0}}
+function init(w,h){SUR=($('last').value||'').trim();TOWN=($('town').value||'').trim()||'Port Alder';S=null;S={w,h,term:1,year:1,m:0,spend:200,rev:200,res:25,road:65,trust:55,prof:25,pc:6,a:[47,47,47,47,47],debt:null,hand:[],C:[],rec:[],prog:{},cuts:[0,0,0,0,0,0,0,0,0],idx:1,pet:0,msg:'Welcome to council.',votes:{}};PPL.forEach((p,i)=>S.C.push(mk(p,i,newName(!i))));S.C[0].rel=42;S.did={};S.sur=SUR||newName().split(' ')[1];platform()}
 function platform(){const o=[0,1,2,3,4].sort(()=>R(1)).slice(0,3);render();pop(`<h2>Term ${S.term}: your campaign promise</h2><p>Pass 4 motions that help your chosen group before election day. Keep it for a big boost; break it and they remember.</p>${o.map(g=>btn(G[g],`S.goal=${g};S.done=0;shut();next()`)).join('')}`)}
 function score(){return dot(WARDS[S.w],S.a)+(S.trust-50)*.15+S.prof*.04}
 function mscore(){return dot([.3,.2,.15,.2,.15],S.a)+(S.prof-40)*.2+(S.trust-50)*.15}
 function render(){const gap=S.spend-S.rev,p=S.k!=null?P[S.k]:null;
 const seat=(i,area)=>{const c=S.C[i],v=S.votes[i];return `<button class="seat ${v==null?'':v?'y':'n'}" style="grid-area:${area}" onclick="who(${i})"><b>${c.n}</b><br><small>${c.bloc||(i?'Swing vote':'Strong mayor')}</small><br>${v==null?`<small>Trust ${Math.round(c.rel)}${c.gr?', <b class="n">grudge '+c.gr+'</b>':''}</small>`:`<b class="${v?'y':'n'}">${v?'YES':'NO'}</b>`}</button>`};
-$('app').innerHTML=`<div class="row stats">${[['Term '+S.term,'Year '+S.year],['Gap',gap>0?'$'+gap.toFixed(0)+'M':'None'],['Reserves','$'+S.res.toFixed(0)+'M'],['Roads',Math.round(S.road)],['Trust',Math.round(S.trust)],['Capital',S.pc]].map(x=>`<div><small>${x[0]}</small><br><b>${x[1]}</b></div>`).join('')}</div>
+$('app').innerHTML=`<header><span class="serif">${esc(TOWN)} Council Chamber</span><span>Term ${S.term}, year ${S.year}</span></header><div class="row stats">${[['Popularity',Math.round(score())+' / '+(S.h?54:50)],['Gap',gap>0?'$'+gap.toFixed(0)+'M':'None'],['Reserves','$'+S.res.toFixed(0)+'M'],['Roads',Math.round(S.road)],['Trust',Math.round(S.trust)],['Capital',S.pc+' (+'+income()+')']].map(x=>`<div><small>${x[0]}</small><br><b>${x[1]}</b></div>`).join('')}</div>
 <div class="row">${G.map((g,i)=>`<div><small>${g} ${Math.round(S.a[i])}</small><meter min="0" max="100" low="45" high="55" optimum="90" value="${S.a[i]}"></meter></div>`).join('')}</div>
 <div class="room">${seat(1,'1/1')}${seat(0,'1/2')}${seat(2,'1/3')}${seat(3,'2/1')}${seat(4,'2/3')}${seat(5,'3/1')}
 <div class="mid">${p?`<b>${p.n}</b><br>`:''}${S.msg}<br><small>Promise: ${G[S.goal]||''} ${S.done||0}/4</small></div>
-<div class="seat ${S.votes.me==null?'':S.votes.me?'y':'n'}" style="grid-area:3/2"><b>You, ${S.w}</b><br><small>Ward score ${Math.round(score())} of ${S.h?54:50} needed<br>Profile ${Math.round(S.prof)}</small></div></div>
-<div class="hand">${S.phase=='pick'?S.hand.map(k=>card(k)).join('')+`<button class="card" onclick="redraw()">New hand<br><small>1 capital</small></button><button class="card" onclick="skip()">Sit this one out<br><small>+3 capital</small></button>`:S.phase=='done'?btn('Next meeting','next()'):''}</div>`}
+<div class="seat ${S.votes.me==null?'':S.votes.me?'y':'n'}" style="grid-area:3/2"><b>${esc(me_())}</b><br><small>You, ${S.w}<br>Ward score ${Math.round(score())} of ${S.h?54:50} needed<br>Profile ${Math.round(S.prof)}</small></div></div>
+<div class="hand">${S.phase=='pick'?S.hand.map(k=>card(k)).join('')+`<button class="card act" onclick="pop(book('shut()'))">Budget book<br><small>Costs and adopted policies</small></button><button class="card act" onclick="redraw()">New hand<br><small>1 capital</small></button><button class="card act" ${tip('No vote, so no direct change. Goodwill still drifts.')} onclick="skip()">Sit this one out<br><small>+1 bonus capital</small></button>`:S.phase=='done'?btn('Next meeting','next()')+btn('Popularity report','summary()',1)+btn('Budget book','pop(book(\'shut()\'))',1)+(S.last?btn('Minutes','minutes(\'shut()\')',1):''):''}</div>`}
 const fx=p=>p.e.map((v,i)=>v?`<b class="${v>0?'y':'n'}">${G[i]} ${sg(v)}</b> `:'').join('');
 const cost=p=>`${p.op<0?'Earns $'+-p.op:'$'+p.op}M/yr, ${p.cap<0?'adds $'+-p.cap:'uses $'+p.cap}M reserves${p.rd?', roads '+sg(p.rd):''}`;
-function card(k){const p=P[k];return `<button class="card" onclick="open_(${k})"><b>${p.n}</b><br><small>${cost(p)}</small><br><small>${fx(p)}</small></button>`}
+const DEPT=[[2,'Public works','#5d5346'],[5,'Transit','#15486b'],[13,'Planning and housing','#6b3f6e'],[19,'Recreation','#2c6e68'],[23,'Streets','#4a5563'],[27,'Economic development','#8a5a17'],[29,'Licensing','#7a3b45'],[33,'Environment','#3d6b37'],[35,'Protective services','#96352f'],[37,'Library','#2f4b8a'],[41,'Corporate services','#44606f']];
+function card(k){const p=P[k],d=DEPT.find(x=>k<=x[0]);return `<button class="card" ${tip(forecastMine(p))} onclick="open_(${k})"><span class="dept" style="--c:${d[2]}">${d[1]}, ${pcost(p)} capital</span><b>${p.n}</b><small>${cost(p)}</small><span class="fx">${p.e.map((v,i)=>`<span>${G[i]}<b class="${v>0?'y':v<0?'n':''}">${v?sg(v):'0'}</b></span>`).join('')}</span></button>`}
+function track(t,f){const b=score();f();S.log.push([t,score()-b])}
+function summary(){const now=score(),d=now-S.s0,f=v=>`<b class="${v>.05?'y':v<-.05?'n':''}">${v>0?'+':''}${v.toFixed(1)}</b>`;
+pop(`<h2>Your popularity report</h2><p>${S.msg}</p><p class="serif" style="font-size:22px;margin:4px 0">${S.s0.toFixed(1)} → ${now.toFixed(1)} ${f(d)}</p><small>Ward popularity. You need ${S.h?54:50} on election night. City-wide, for a mayoral run: ${mscore().toFixed(0)}.</small>
+<table>${S.log.filter(x=>Math.abs(x[1])>=.05).map(x=>`<tr><td>${x[0]}</td><td>${f(x[1])}</td></tr>`).join('')||'<tr><td>Nothing moved your numbers.</td></tr>'}</table>
+<table>${G.map((g,i)=>`<tr><td>${g} <small>(${Math.round(WARDS[S.w][i]*100)}% of your ward)</small></td><td>${Math.round(S.a0[i])} → ${Math.round(S.a[i])} ${f(S.a[i]-S.a0[i])}</td></tr>`).join('')}</table>${btn('Next meeting','shut();next()')}${btn('Look at the chamber','shut()',1)}${S.last?btn('Minutes','minutes(\'summary()\')',1):''}`)}
 function open_(k){S.k=k;brief()}
 function judge(i){const c=S.C[i],p=P[S.k],h=S.half?.5:1,m=S.mover,f=[['their voters',dot(c.w,p.e)*h],['the cost',-c.hawk*(p.op*.45+p.cap*.12)*h],['trust in you',(c.rel-50)/12],['your lobbying',(S.L[i]||0)+S.gal],['a grudge',-c.gr*1.5],['bloc loyalty',m==null||!c.bloc||!S.C[m].bloc?0:c.bloc==S.C[m].bloc?2:-1.5]];
 const s=f.reduce((t,x)=>t+x[1],0)-(S.h?1.6:.8)+(m===i?20:0);const why=f.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];return{s,why:m===i?'Moved it':(why[1]>0?'Likes: ':'Worried: ')+why[0]}}
 const need=()=>S.mover===0&&P[S.k].p?3:4;
-function brief(){const p=P[S.k],m=S.mover,mine=m==null;let y=0,q=0;const rows=S.C.map((c,i)=>{const j=judge(i),t=j.s>1.5?'y':j.s<-1.5?'n':'m';if(t=='y')y++;if(t=='m')q++;return `<div class="v"><span>${c.n}<br><small>${j.why}</small></span><b class="${t}">${{y:'Yes',n:'No',m:'Maybe'}[t]}</b><span>${m===i?'':btn('Lobby 2',`lob(${i},3)`,1,S.pc<2||S.L[i])+btn('Favour',`lob(${i},9)`,1,S.debt!=null||S.L[i])}</span></div>`}).join('');
-pop(`<h2>${p.n}</h2><small>${mine?'Your motion':S.C[m].n+' moves this'}. ${cost(p)}${S.half?' (halved)':''}</small><br>${fx(p)}<p><b>${y+(mine?1:0)} yes, ${q} maybe</b>, need ${need()}${mine?' (your vote counted)':''}.${p.p&&m!==0?' Provincial priority: if the mayor votes no, a veto means you need 5.':''}${need()==3?' Strong mayor motion: 3 votes pass it.':''}</p>${rows}<p>${btn('Phase in (2)','S.pc-=2;S.half=1;brief()',1,S.pc<2||S.half)}${btn('Pack the gallery (3)','S.pc-=3;S.gal=1.5;brief()',1,S.pc<3||S.gal)}</p>${mine?btn('Move the motion','vote(1)')+btn('Back to my hand','shut()',1):btn('Vote yes','vote(1)')+btn('Vote no','vote(0)')}`)}
+function brief(){const p=P[S.k],m=S.mover,mine=m==null,hold=mine?pcost(p):0;let y=0,q=0;const rows=S.C.map((c,i)=>{const j=judge(i),t=j.s>1.5?'y':j.s<-1.5?'n':'m';if(t=='y')y++;if(t=='m')q++;return `<div class="v"><span><a href="#" onclick="who(${i},'brief()');return false">${c.n}</a><br><small>${j.why}</small></span><b class="${t}">${{y:'Yes',n:'No',m:'Maybe'}[t]}</b><span>${m===i?'':btn('Lobby 2',`lob(${i},3)`,1,S.pc<2+hold||S.L[i])+btn('Favour',`lob(${i},9)`,1,S.debt!=null||S.L[i])}</span></div>`}).join('');
+pop(`<h2>${p.n}</h2><small>${mine?'Your motion':S.C[m].n+' moves this'}. ${cost(p)}${S.half?' (halved)':''}</small><br>${fx(p)}<p><b>${y+(mine?1:0)} yes, ${q} maybe</b>, need ${need()}${mine?' (your vote counted)':''}.${p.p&&m!==0?' Provincial priority: if the mayor votes no, a veto means you need 5.':''}${need()==3?' Strong mayor motion: 3 votes pass it.':''}</p>${rows}<p>${btn('Phase in (2)','S.pc-=2;S.half=1;brief()',1,S.pc<2+hold||S.half)}${btn('Pack the gallery (3)','S.pc-=3;S.gal=1.5;brief()',1,S.pc<3+hold||S.gal)}</p>${mine?btn(`Move the motion (${hold} capital)`,'vote(1)',0,S.pc<hold,forecastMine(p))+btn('Back to my hand','shut()',1):btn('Vote yes','vote(1)',0,0,forecast(p,1))+btn('Vote no','vote(0)',0,0,forecast(p,0))}`)}
 function lob(i,v){if(v==9)S.debt=i;else S.pc-=2;S.L[i]=v;brief()}
-function who(i){const c=S.C[i];pop(`<h2>${c.n}</h2><p>${c.t}. ${c.bloc?c.bloc+' bloc.':'No bloc.'} Cares most about ${G[c.w.indexOf(Math.max(...c.w))]}. Watches spending ${c.hawk>.9?'closely':c.hawk<.4?'barely':'somewhat'}.</p><p>Trust ${Math.round(c.rel)}, grudge ${c.gr}, their support ${Math.round(c.ap)}.</p>${btn('Close',S.phase=='budget'?'budget()':'shut()')}`)}
-function vote(me){shut();S.phase='';S.votes={me};const m=S.mover,v=S.C.map((c,i)=>m===i||judge(i).s+R(1.5)>0);S.msg='The clerk calls the vote.';render();
+function rel(c,d,why){const b=c.rel;c.rel=cl(c.rel+d);if(d)c.hist=[[`Term ${S.term}, year ${S.year}: ${why}`,Math.round(c.rel-b)],...c.hist].slice(0,8)}
+const income=()=>Math.max(1,Math.min(5,Math.round((S.C.reduce((t,c)=>t+c.rel,0)/6-30)/10)));
+const pcost=p=>Math.max(1,Math.min(4,1+Math.floor((Math.abs(p.op)+p.cap/4+p.e.reduce((t,v)=>t+Math.max(0,v),0)/10)/2)));
+const FAV=[['Show up at their ward event',1,5,'You showed up at their ward event'],['Praise them in the local paper',2,9,'You praised them publicly'],['Champion their pet project ($1M a year)',2,16,'You championed their pet project']];
+function who(i,back){const c=S.C[i],close=back||(S.phase=='budget'?'budget()':'shut()'),again=back?`who(${i},'${back}')`:`who(${i})`,top=c.w.map((v,g)=>[v,G[g]]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]).join(' and ');
+pop(`<h2>${c.n}</h2><p>${c.t}. ${c.bloc?c.bloc+' bloc.':'No bloc.'} Answers mostly to ${top}. Watches spending ${c.hawk>.9?'closely':c.hawk<.4?'barely':'somewhat'}.</p>
+<p><b>Trust in you ${Math.round(c.rel)}/100</b><meter min="0" max="100" low="40" high="55" optimum="90" value="${c.rel}"></meter><small>${c.gr?`Holding a grudge (${c.gr}), which counts against your motions. `:''}${S.debt===i?'You owe them a yes vote on their next motion. ':''}Their voter support ${Math.round(c.ap)}.</small></p>
+<b>What has moved it</b><table class="bt">${c.hist.map(h=>`<tr><td>${h[0]}</td><td>${num(h[1]).replace('.0','')}</td></tr>`).join('')||'<tr><td>Nothing yet. Voting with them builds trust.</td></tr>'}</table>
+<b>Spend political favour</b> <small>You have ${S.pc}. One per meeting.</small><br>${FAV.map((f,n)=>btn(`${f[0]} (${f[1]})`,`favour(${i},${n});${again}`,1,S.pc<f[1]||S.did[i])).join('')}${btn('Promise your support',`S.debt=${i};rel(S.C[${i}],10,'You promised your support');S.did[${i}]=1;${again}`,1,S.debt!=null||S.did[i])}<br>${btn('Close',close)}`)}
+function favour(i,n){const c=S.C[i],f=FAV[n];S.pc-=f[1];S.did[i]=1;rel(c,f[2],f[3]);if(n==2){S.spend++;S.pet++;c.gr=Math.max(0,c.gr-1)}render()}
+function vote(me){if(S.mover==null)S.pc-=pcost(P[S.k]);shut();S.phase='';S.votes={me};const m=S.mover,v=S.C.map((c,i)=>m===i||judge(i).s+R(1.5)>0);S.msg='The clerk calls the vote.';render();
 let n=0;const step=()=>{if(n<6){S.votes[n]=v[n];n++;render();setTimeout(step,400)}else settle(me,v)};setTimeout(step,400)}
 function settle(me,v){const p=P[S.k],h=S.half?.5:1,m=S.mover,yes=v.filter(x=>x).length+me;let win=yes>=need(),note=win?'Carried':'Lost';
 if(win&&p.p&&m!==0&&!v[0]){if(yes>=5)note='Veto overridden';else{win=false;note='Vetoed by the mayor'}}
-v.forEach((y,i)=>{const c=S.C[i];c.rel=cl(c.rel+(y==!!me?2:-3));if(win)c.ap=cl(c.ap+dot(c.w,p.e)*h*.7)});
-S.a=S.a.map((a,i)=>cl(a+p.e[i]*h*(me?(win?.9:.25):-.4)));
-if(m!=null){const c=S.C[m];c.rel=cl(c.rel+(me?7:-7));c.gr=Math.max(0,c.gr+(me?-1:1));if(c.bloc)S.C.forEach(o=>{if(o!=c&&o.bloc==c.bloc)o.rel=cl(o.rel+(me?3:-3))});if(S.debt===m){if(!me){c.gr+=2;S.trust-=4}S.debt=null}}else S.prof=cl(S.prof+(win?5:-4));
-if(win){S.spend+=p.op*h;S.res-=p.cap*h;S.road=cl(S.road+p.rd*h);if(p.e[S.goal]>0)S.done++}
-S.msg=`<b class="${win?'y':'n'}">${note}, ${yes} to ${7-yes}</b>`;end()}
-function end(){S.pc=Math.min(10,S.pc+1);S.road=cl(S.road-3);S.a=S.a.map(a=>cl(a+(44-a)*(S.h?.08:.05)-(S.road<45?2:0)));S.C.forEach(c=>c.ap+=(49-c.ap)*.05);
-if(Math.random()<(S.road<45?.65:.35)){const e=EV[rnd(EV.length)];S.res+=e[1];S.spend+=e[2];S.road=cl(S.road+e[3]);S.trust=cl(S.trust+e[4]);S.msg+=`<br><small>News: ${e[0]}</small>`}
-if(S.res<0){S.spend-=S.res;S.res=0}S.m++;S.phase='done';render()}
-function skip(){S.pc=Math.min(10,S.pc+3);S.phase='';S.msg='You work the phones.';end()}
+v.forEach((y,i)=>{const c=S.C[i];rel(c,y==!!me?2:-3,(y==!!me?'Voted the same way on ':'Voted against each other on ')+p.n);if(win)c.ap=cl(c.ap+dot(c.w,p.e)*h*.7)});
+track(`You voted ${me?'yes':'no'} on ${p.n}`,()=>S.a=S.a.map((a,i)=>cl(a+h*(me?back(p.e[i],win,m==null):-.4*p.e[i]))));
+if(m!=null){const c=S.C[m];rel(c,me?7:-7,(me?'You backed their motion: ':'You opposed their motion: ')+p.n);c.gr=Math.max(0,c.gr+(me?-1:1));if(c.bloc)S.C.forEach(o=>{if(o!=c&&o.bloc==c.bloc)rel(o,me?3:-3,(me?'You backed':'You opposed')+' their bloc ally')});if(S.debt===m){if(!me){c.gr+=2;track('You broke a promise',()=>S.trust-=4)}S.debt=null}}else track(`Your motion ${win?'carried':'was defeated'} (profile)`,()=>S.prof=cl(S.prof+(win?5:-4)));
+if(win){if(S.k>1)S.prog[S.k]=h;S.spend+=p.op*h;S.res-=p.cap*h;S.road=cl(S.road+p.rd*h);if(p.e[S.goal]>0)S.done++}
+S.msg=`<b class="${win?'y':'n'}">${note}, ${yes} to ${7-yes}</b>`;record(p.n,m==null?me_():S.C[m].n,v.slice(0,6),!!me,`${note}, ${yes} to ${7-yes}`);Object.assign(S.last,{win,mine:m==null});end()}
+function end(){S.pc=Math.min(10,S.pc+income());S.road=cl(S.road-3);track('Voters’ goodwill drifts with time'+(S.road<45?' and potholes':''),()=>S.a=S.a.map(a=>cl(a+(44-a)*(S.h?.08:.05)-(S.road<45?2:0))));S.C.forEach(c=>c.ap+=(49-c.ap)*.05);
+if(Math.random()<(S.road<45?.65:.35)){const e=EV[rnd(EV.length)];S.res+=e[1];S.spend+=e[2];S.road=cl(S.road+e[3]);track('News: '+e[0],()=>S.trust=cl(S.trust+e[4]));S.msg+=`<br><small>News: ${e[0]}</small>`}
+if(S.res<0){S.road=cl(S.road+S.res);S.res=0}S.m++;S.phase='done';render();setTimeout(summary,800)}
+function skip(){S.pc=Math.min(10,S.pc+1);S.phase='';S.msg='You work the phones.';end()}
 function redraw(){if(S.pc<1)return;S.pc--;deal();render()}
-function deal(){S.hand=[...P.keys()].sort(()=>R(1)).slice(0,5)}
-function next(){S.votes={};S.k=null;S.L={};S.gal=S.half=0;
+function deal(){S.hand=[...P.keys()].filter(k=>!(k in S.prog)).sort(()=>R(1)).slice(0,5)}
+function next(){S.last=null;S.did={};S.log=[];S.a0=[...S.a];S.s0=score();S.votes={};S.k=null;S.L={};S.gal=S.half=0;
 if(S.m>3){S.m=0;if(++S.year>4)return election()}
-if(S.m==0){S.spend+=7+rnd(4)+S.h*2;return budget()}
+if(S.m==0){const was=coreSum();S.idx*=1+rate();S.infl=coreSum()-was;S.spend+=S.infl;S.rev+=2;return budget()}
 if(S.m==2){S.phase='';S.mover=rnd(6);const c=S.C[S.mover];deal();S.k=S.hand.sort((a,b)=>dot(c.w,P[b].e)-dot(c.w,P[a].e))[0];S.msg=c.n+' has the floor.';render();return brief()}
 S.phase='pick';S.mover=null;S.msg='Your motion. Pick a card.';deal();render();if(Math.random()<.45)offer()}
 function offer(){const i=1+rnd(5),c=S.C[i],t=rnd(3),d=[['Fund my ward project ($1M a year) and we’re friends. I’ll throw in 2 capital.','Deal'],['I’ll back your motion today. You back my next one.','Shake on it'],['Help me leak the mayor’s travel bill. You’ll make the news.','Leak it']][t];
-pop(`<h2>${c.n} corners you</h2><p>“${d[0]}”</p>${btn(d[1],`accept(${i},${t})`,0,t==1&&S.debt!=null)}${btn('Walk away',`S.C[${i}].rel-=5;S.C[${i}].gr++;shut();render()`,1)}`)}
-function accept(i,t){const c=S.C[i];c.rel=cl(c.rel+12);if(t==0){S.spend++;S.pc=Math.min(10,S.pc+2);c.gr=0}if(t==1){S.debt=i;S.L[i]=9}if(t==2){S.prof=cl(S.prof+9);S.trust=cl(S.trust-6);S.C[0].rel-=12;S.C[0].gr++}shut();if(t==1)S.msg=c.n+' is with you today.';render()}
-function budget(){const gap=S.spend-S.rev;S.phase='budget';S.prop=Math.max(2,Math.min(6,Math.round(gap/2)));render();pop(`<h2>The mayor’s budget</h2><p>Strong mayor powers: the mayor proposes a <b>${S.prop}% levy increase</b>. The gap is $${gap.toFixed(0)}M and each 1% raises $2M. The rest comes from reserves ($${S.res.toFixed(0)}M) or service cuts.</p><p>You may move one amendment. If it passes and the mayor vetoes it, you need 5 votes.</p>${btn('Back the mayor','levy(0)')}${btn('Amend: 2% lower','levy(-2)',1)}${btn('Amend: 2% higher','levy(2)',1)}`)}
-function levy(d){shut();let t=S.prop,msg='';if(d){let y=1;S.C.forEach((c,i)=>{const s=(d<0?c.hawk-.7:.7-c.hawk)*3+(c.rel-50)/10-(i?0:2)+R(1.5);S.votes[i]=s>0;y+=s>0});S.votes.me=1;const ok=y>=5||(y>=4&&S.votes[0]);if(ok)t+=d;msg=`Amendment ${ok?'carries':y>=4?'is vetoed':'fails'}, ${y} to ${7-y}. `;S.prof=cl(S.prof+(ok?6:-3))}else{S.C[0].rel=cl(S.C[0].rel+5)}
-S.rev+=2*t;const left=S.spend-S.rev;S.a=S.a.map((a,i)=>cl(a-(t-3)*[1.6,.6,1.2,1.7,0][i]));
-if(left<=0)S.res-=left;else if(left<=S.res){S.res-=left;S.trust=cl(S.trust-left*.3)}else{const x=left-S.res;S.res=0;S.spend-=x;S.road=cl(S.road-x*.8);S.a=S.a.map(a=>cl(a-x*.7));msg+='Services are cut. '}
-S.msg=msg+`Levy up ${t}%.`;S.m=1;S.phase='done';render()}
-function election(){const kept=S.done>=4;S.a[S.goal]=cl(S.a[S.goal]+(kept?10:-8));S.done=0;S.s=score()+R(3);S.phase='';render();pop(`<h2>Election night</h2><p>You ${kept?'kept':'broke'} your promise. Nominations allow one office.</p>${btn('Run for ward','result(0)')}${S.term>1?btn('Run for mayor','result(1)',1)+`<p><small>City-wide score ${Math.round(mscore())}, mayor’s ${Math.round(S.C[0].ap+(S.h?5:2))}</small></p>`:''}`)}
-function result(m){const over=(t,x)=>pop(`<h2>${t}</h2><p>${x}</p>${btn('Play again','start()')}`);
+pop(`<h2>${c.n} corners you</h2><p>“${d[0]}”</p>${btn(d[1],`accept(${i},${t})`,0,t==1&&S.debt!=null,['No change to popularity now. Adds $1M to yearly spending.','No change now. Breaking your word later costs about '+num(-.6),line('Leak it',[['Higher profile',.36],['Council trust falls',-.9]])][t])}${btn('Walk away',`rel(S.C[${i}],-5,'You walked away from their offer');S.C[${i}].gr++;shut();render()`,1,0,'No change to popularity, but they will hold a grudge.')}`)}
+function accept(i,t){const c=S.C[i];rel(c,12,'You took their deal');if(t==0){S.spend++;S.pet++;S.pc=Math.min(10,S.pc+2);c.gr=0}if(t==1){S.debt=i;S.L[i]=9}if(t==2){track('You leaked the travel bill',()=>{S.prof=cl(S.prof+9);S.trust=cl(S.trust-6)});rel(S.C[0],-12,'You leaked the travel bill');S.C[0].gr++}shut();if(t==1)S.msg=c.n+' is with you today.';render()}
+function budget(){const gap=S.spend-S.rev;S.phase='budget';S.sel={};const yr=S.term+'-'+S.year;if(S.seen!==yr){S.prev=S.cur;S.cur=lines();S.seen=yr}S.prop=Math.max(2,Math.min(5,Math.round(gap/2)));render();pop(`${book()}<h2>The mayor’s budget</h2><p>Inflation added $${(S.infl||0).toFixed(1)}M to core services. Strong mayor powers: the mayor proposes a <b>${S.prop}% levy increase</b>. The gap is $${gap.toFixed(0)}M and each 1% raises $2M. The rest comes from reserves ($${S.res.toFixed(0)}M) or service cuts.</p><p>You may move one amendment or a cuts package, for 2 capital. If it passes and the mayor vetoes it, you need 5 votes.</p>${btn('Back the mayor','levy(0)',0,0,budgetTip(0))}${btn('Amend: 2% lower','levy(-2)',1,S.pc<2,budgetTip(-2))}${btn('Amend: 2% higher','levy(2)',1,S.pc<2,budgetTip(2))}${btn('Propose cuts','cuts()',1)}`)}
+function levy(d){if(d)S.pc-=2;shut();let t=S.prop,msg='';if(d){let y=1;S.C.forEach((c,i)=>{const s=(d<0?c.hawk-.7:.7-c.hawk)*3+(c.rel-50)/10-(i?0:2)+R(1.5);S.votes[i]=s>0;y+=s>0});S.votes.me=1;const ok=y>=5||(y>=4&&S.votes[0]);if(ok)t+=d;msg=`Amendment ${ok?'carries':y>=4?'is vetoed':'fails'}, ${y} to ${7-y}. `;track('Your budget amendment (profile)',()=>S.prof=cl(S.prof+(ok?6:-3)));track(`Credit for moving a ${d<0?'lower':'higher'} levy`,()=>S.a=S.a.map((a,i)=>cl(a+amend(d)[i]*(ok?1:.5))))}else{rel(S.C[0],5,'You backed the mayor’s budget')}
+finish(t,msg,()=>{if(d)record(`Amend the levy to ${S.prop+d}%`,me_(),S.C.map((c,i)=>S.votes[i]),true,msg.trim());else{record(`Adopt the ${t}% levy`,S.C[0].n,[],true,'Adopted under strong mayor powers');S.last.yes=S.C[0].n+' (proposed), '+me_()+' (backed)';S.last.no='No recorded vote'}})}
+function finish(t,msg,rec){S.rev+=2*t;const left=S.spend-S.rev;track(`Reaction to a ${t}% levy increase`,()=>S.a=S.a.map((a,i)=>cl(a-(t-3)*[1.6,.6,1.2,1.7,0][i])));
+if(left<=0)S.res-=left;else if(left<=S.res){S.res-=left;track('Council dipped into reserves',()=>S.trust=cl(S.trust-left*.3))}else{const x=left-S.res;S.res=0;squeeze(x);S.road=cl(S.road-x*.8);track('Forced service cuts',()=>S.a=S.a.map(a=>cl(a-x*.7)));msg+=' Services are squeezed. '}
+S.msg=msg+` Levy up ${t}%.`;rec();S.last.budget=`${t}% levy increase`;S.m=1;S.phase='done';render();summary()}
+// name, budget $M, saving per cut, effects of a cut, road damage
+const CORE=[['Police',48,3,[-4,-1,-3,-4,1]],['Fire',30,2,[-3,-1,-1,-4,0]],['Roads and winter control',34,3,[-4,-1,-3,-3,1],4],['Transit',22,2,[0,-5,-1,-3,-3]],['Parks and recreation',20,2,[-3,-2,-1,-2,-2]],['Library',10,1.5,[-1,-3,0,-3,0]],['Waste collection',18,1.5,[-3,-1,-1,-1,-2]],['Planning and bylaw',8,1,[-1,-1,-3,0,-1]],['City hall administration',10,2,[0,0,-1,-1,0]]];
+const core=i=>(CORE[i][1]-CORE[i][2]*S.cuts[i])*S.idx;
+const coreSum=()=>CORE.reduce((t,c,i)=>t+core(i),0),rate=()=>S.h?.03:.025;
+const squeeze=x=>{S.idx*=1-x/coreSum();S.spend-=x};
+function lines(){const o={};CORE.forEach((c,i)=>o[c[0]]=core(i));Object.entries(S.prog).forEach(([k,h])=>o[P[k].n]=P[k].op*h);if(S.pet)o['Councillor pet projects']=S.pet;
+return Object.assign(o,{'Total operating':S.spend,'Property tax and growth':S.rev,'Shortfall':Math.max(0,S.spend-S.rev),'Reserves':S.res})}
+function book(back){const now=lines(),old=!back&&S.prev,money=v=>(v<0?'−$':'$')+Math.abs(v).toFixed(1)+'M';
+const change=k=>{if(!(k in now))return 'removed';if(!(k in old))return 'new';if(!old[k])return now[k]?'new':'0%';const v=(now[k]-old[k])/Math.abs(old[k])*100;return (v>.05?'+':'')+(Math.abs(v)<.05?0:v.toFixed(1))+'%'};
+const row=(k,label=k)=>`<tr><td>${label}</td><td>${k in now?money(now[k]):'—'}</td>${old?`<td>${change(k)}</td>`:''}</tr>`,head=t=>`<tr><td><b>${t}</b></td><td></td>${old?'<td><small>Since last budget</small></td>':''}</tr>`;
+const names=[...new Set([...Object.values(P).map(p=>p.n)])],progs=names.filter(n=>n in now||(old&&n in old));
+return `<h2>${esc(TOWN)} budget book</h2><small>Core services rise ${rate()*100}% with inflation each year.</small><table class="bt">${head('Core services')}${CORE.map((c,i)=>row(c[0],c[0]+(S.cuts[i]?' <small>(cut)</small>':''))).join('')}${head('Adopted programs and policies')}${progs.map(n=>row(n)).join('')||'<tr><td>None yet</td></tr>'}${'Councillor pet projects' in now?row('Councillor pet projects'):''}${row('Total operating','<b>Total operating</b>')}${row('Property tax and growth')}${row('Shortfall','<b>Shortfall</b>')}${row('Reserves')}</table>${back?btn('Close',back):''}`}
+function options(){const o=[];CORE.forEach((c,i)=>{if(S.cuts[i]<2)o.push({id:'c'+i,n:'Trim '+c[0].toLowerCase(),save:c[2]*S.idx,e:c[3],rd:c[4]||0})});Object.entries(S.prog).forEach(([k,h])=>{const p=P[k];if(p.op>0)o.push({id:'p'+k,n:'Cancel: '+p.n,save:p.op*h,e:p.e.map(v=>-v*h*.6),rd:0})});return o}
+function pack(){const l=options().filter(o=>S.sel[o.id]),saved=l.reduce((t,o)=>t+o.save,0),e=G.map((g,i)=>l.reduce((t,o)=>t+o.e[i],0)),relief=Math.min(S.prop,Math.round(saved/2));return{l,saved,e,relief,rd:l.reduce((t,o)=>t+o.rd,0)}}
+function lean_(c,k){return dot(c.w,k.e.map((v,i)=>v+k.relief*[1.6,.6,1.2,1.7,0][i]))+c.hawk*k.saved*.45+(c.rel-50)/12-c.gr*1.5-(S.h?1.6:.8)}
+function cuts(){const k=pack();let y=1,m=0;S.C.forEach(c=>{const v=lean_(c,k);if(v>1.5)y++;else if(v>-1.5)m++});
+const mine=win=>[...groups(k.e.map(v=>back(v,win,true))),...(win?groups(amend(-k.relief)).map(x=>[x[0]+' (lower levy)',x[1]]):[])];
+pop(`<h2>Propose cuts</h2><p><small>Select any items. They go to council as one package.</small></p>${options().map(o=>`<button class="pickb ${S.sel[o.id]?'on':''}" ${tip(`Saves $${o.save.toFixed(1)}M a year`+line('Effect on you if it carries',groups(o.e.map(v=>v*.9))))} onclick="S.sel['${o.id}']^=1;const b=$('box').scrollTop;cuts();$('box').scrollTop=b">${S.sel[o.id]?'✓ ':''}${o.n} <small>saves $${o.save.toFixed(1)}M</small></button>`).join('')}<p><b>Saves $${k.saved.toFixed(1)}M</b>, levy ${S.prop-k.relief}% instead of ${S.prop}%.<br>${k.l.length?`Council: ${y} yes, ${m} maybe (your vote counted). Need 4, or 5 if the mayor objects.`:'Nothing selected yet.'}</p>${btn('Move these cuts (2 capital)','moveCuts()',0,!k.l.length||S.pc<2,line('If it carries',mine(true))+line('If it fails',mine(false)))}${btn('Back to budget','budget()',1)}`)}
+function moveCuts(){const k=pack();S.pc-=2;shut();let y=1;S.C.forEach((c,i)=>{S.votes[i]=lean_(c,k)+R(1.5)>0;y+=S.votes[i]});S.votes.me=1;const win=y>=5||(y>=4&&S.votes[0]),res=`Cuts ${win?'carry':y>=4?'are vetoed':'fail'}, ${y} to ${7-y}.`;
+track(`Your cuts package ${win?'carried':'failed'}`,()=>S.a=S.a.map((a,i)=>cl(a+back(k.e[i],win,true))));
+if(win){k.l.forEach(o=>{const n=+o.id.slice(1);if(o.id[0]=='c')S.cuts[n]++;else delete S.prog[n]});S.spend-=k.saved;S.road=cl(S.road-k.rd);S.C.forEach(c=>c.ap=cl(c.ap+dot(c.w,k.e)*.5));track('Credit for delivering a lower levy',()=>S.a=S.a.map((a,i)=>cl(a+amend(-k.relief)[i])))}
+finish(S.prop-(win?k.relief:0),res,()=>record('Cuts: '+k.l.map(o=>o.n).join('; '),me_(),S.C.map((c,i)=>S.votes[i]),true,res))}
+function election(){const kept=S.done>=4;S.a[S.goal]=cl(S.a[S.goal]+(kept?10:-8));S.kept=kept;S.done=0;S.s=score()+R(3);S.phase='';render();ballot()}
+function ballot(){pop(`<h2>Election night</h2><p>You ${S.kept?'kept':'broke'} your promise. Nominations allow one office.</p>${btn('Term report','termReport(\'ballot()\')',1)}${btn('Run for ward','result(0)')}${S.term>1?btn('Run for mayor','result(1)',1)+`<p><small>City-wide score ${Math.round(mscore())}, mayor’s ${Math.round(S.C[0].ap+(S.h?5:2))}</small></p>`:''}`)}
+function ending(){pop(`<h2>${S.end[0]}</h2><p>${S.end[1]}</p>${btn('Term report','termReport(\'ending()\')',1)}${btn('Play again','start()')}`)}
+function result(m){const over=(t,x)=>{S.end=[t,x];ending()};
 if(m){const w=mscore()+R(3)>S.C[0].ap+(S.h?5:2);return over(w?'You’re the mayor':'You lost the mayoral race',w?'The chain is heavier than it looks.':'You gave up your ward seat to run.')}
 if(S.s<(S.h?54:50))return over('Defeated',`You scored ${S.s.toFixed(0)}.`);
 if(S.term==4)return over('A long career','Four terms and a plaque, but never mayor.');
-const out=[];S.C.forEach((c,i)=>{if(c.ap+R(5)<47){out.push(c.n);S.C[i]=mk(PPL[i]);S.C[i].n=(i?'':'Mayor ')+['Dhillon','Gagnon','Cho','Hassan','Weber','Sinclair'][rnd(6)];S.C[i].t='Newly elected';if(S.debt==i)S.debt=null}else c.ap=53});
-S.term++;S.year=1;S.m=0;S.msg=out.length?'Defeated: '+out.join(', '):'Everyone returned.';platform()}
+const out=[];S.C.forEach((c,i)=>{if(c.ap+R(5)<47){out.push(c.n);S.C[i]=mk(PPL[i],i,newName(!i));S.C[i].t='Newly elected';if(S.debt==i)S.debt=null}else c.ap=53});
+S.rec=[];S.term++;S.year=1;S.m=0;S.msg=out.length?'Defeated: '+out.join(', '):'Everyone returned.';platform()}
+let DL=null,DOC;window.claude&&window.claude.use('downloads').then(d=>DL=d).catch(()=>{});
+function paint(title,sub,lines){const c=document.createElement('canvas'),x=c.getContext('2d'),W=1080,out=[];
+const wrap=(t,font,col,gap)=>{x.font=font;let l='';t.split(' ').forEach(w=>{if(l&&x.measureText(l+' '+w).width>W-140){out.push([l,font,col,42]);l=w}else l=l?l+' '+w:w});out.push([l,font,col,gap])};
+lines.forEach(t=>t[0]=='#'?wrap(t.slice(1),'bold 34px Georgia','#15486b',52):wrap(t,'30px Georgia','#1c2b3a',46));
+c.width=W;c.height=300+out.reduce((a,l)=>a+l[3],0)+90;x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#15486b';x.fillRect(0,0,W,210);x.fillStyle='#b59440';x.fillRect(0,210,W,10);
+x.fillStyle='#fff';x.font='30px Georgia';x.fillText(TOWN+' Council',70,75,W-140);x.font='bold 54px Georgia';x.fillText(title,70,140,W-140);x.font='28px Georgia';x.fillText(sub,70,185,W-140);
+let y=290;out.forEach(l=>{x.font=l[1];x.fillStyle=l[2];x.fillText(l[0],70,y,W-140);y+=l[3]});
+x.fillStyle='#556574';x.font='italic 24px Georgia';x.fillText('The Horseshoe, a council card game. A fictional record.',70,c.height-40);return c}
+function share(name,title,sub,lines,back){DOC={c:paint(title,sub,lines),name};pop(`<div id="doc"></div>${DL?btn('Save image','save()'):'<small>To share, screenshot this.</small> '}${btn('Back',back,1)}<p><small id="said"></small></p>`);DOC.c.className='doc';$('doc').appendChild(DOC.c)}
+function save(){const said=t=>$('said').textContent=t;DOC.c.toBlob(b=>DL.save({filename:DOC.name+'.png',data:b}).then(()=>said('Image saved.')).catch(e=>said(e.code=='declined'?'Not saved.':'Saving didn’t work here. Try a screenshot.')))}
+function record(title,by,v,me,res){const names=want=>[...S.C.filter((c,i)=>v[i]===want).map(c=>c.n),...(me===want?[me_()]:[])].join(', ')||'None';S.last={title,by,res,when:`Term ${S.term}, year ${S.year}`,yes:names(true),no:names(false)};S.rec.push(S.last)}
+function minutes(back){const m=S.last;share('council-minutes','Minutes extract',m.when,['#'+m.title,'Moved by '+m.by,'','#In favour',m.yes,'','#Opposed',m.no,'','#'+m.res],back)}
+function termReport(back){const r=S.rec,mo=r.filter(x=>!x.budget),won=mo.filter(x=>x.win),mine=won.filter(x=>x.mine);share('term-report','Term '+S.term+' report',me_(),[`#${won.length} of ${mo.length} motions carried`,`Moved by this councillor and carried: ${mine.length}`,`Campaign promise (${G[S.goal]}): ${S.kept?'kept':'broken'}`,`Ward popularity: ${Math.round(S.s)}`,'','#Passed this term',...(won.length?won.map(x=>x.title):['Nothing at all']),'','#Budgets',...r.filter(x=>x.budget).map(x=>x.when.split(', ')[1]+': '+x.budget)],back)}
 start();
 </script></body></html>
